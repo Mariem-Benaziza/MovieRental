@@ -1,0 +1,3 @@
+@model List<Genre>
+<h2>Genres</h2><p>@TempData["Error"]</p><a asp-action="Create">Ajouter</a>
+@foreach (var g in Model) { <form asp-action="Delete" asp-route-id="@g.Id" method="post">@g.Name <a asp-action="Edit" asp-route-id="@g.Id">Modifier</a> <button>Supprimer</button></form> }

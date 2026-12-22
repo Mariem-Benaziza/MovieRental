@@ -1,0 +1,4 @@
+@if (User.Identity!.IsAuthenticated) {
+ <a href="/Rental/MesLocations">Mes locations</a>
+ <form method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/"><button>Déconnexion</button></form>
+} else { <a href="/Identity/Account/Register">Inscription</a> <a href="/Identity/Account/Login">Connexion</a> }

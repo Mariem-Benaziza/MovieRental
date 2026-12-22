@@ -1,0 +1,32 @@
+@model IEnumerable<MovieRental.Models.Customer>
+
+@{
+    ViewData["Title"] = "Clients";
+}
+
+<h1>Clients</h1>
+
+<p>
+    <a asp-action="Create">Create New</a> |
+    <a asp-action="IndexProjection">Version Select (ViewModel)</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Type d'abonnement</th>
+            <th>Remise</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Email</td>
+            <td>@item.MembershipType?.Name</td>
+            <td>@item.MembershipType?.DiscountPercent %</td>
+        </tr>
+}
+    </tbody>
+</table>
