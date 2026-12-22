@@ -1,0 +1,13 @@
+@model MovieRental.ViewModels.MovieCustomerViewModel
+@{
+    ViewData["Title"] = "Film et clients";
+}
+
+<h2>@Model.Movie.Name</h2>
+<h4>Clients ayant réservé ce film</h4>
+<ul>
+    @foreach (var c in Model.Customers)
+    {
+        <li>@c.Name</li>
+    }
+</ul>
