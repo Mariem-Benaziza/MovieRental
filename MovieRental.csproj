@@ -4,7 +4,6 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>ed2548d9-a9f9-4400-8f22-c85fdd6f9c4c</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,8 +18,6 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="MongoDB.Driver" Version="3.14.1" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.15" />
   </ItemGroup>
 
   <ItemGroup>

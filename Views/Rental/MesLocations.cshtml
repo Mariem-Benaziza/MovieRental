@@ -1,3 +1,0 @@
-@model List<RentalVm>
-<h2>Mes locations</h2>
-@foreach (var r in Model) { <p><a asp-action="Details" asp-route-id="@r.Id">@r.Title</a> (@r.RentedAt.ToLocalTime())</p> }

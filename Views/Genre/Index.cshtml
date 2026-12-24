@@ -1,16 +1,26 @@
-@model List<Genre>
-<h2>Genres</h2>
-<p class="text-danger">@TempData["Error"]</p>
-<a asp-action="Create">Ajouter</a>
+@model IEnumerable<MovieRental.Models.Genre>
 
-@foreach (var g in Model)
-{
-    <form asp-action="Delete" asp-route-id="@g.Id" method="post">
-        @g.Name
-        @if (User.IsInRole("Admin"))
-        {
-            <a asp-action="Edit" asp-route-id="@g.Id">Modifier</a>
-            <button type="submit">Supprimer</button>
-        }
-    </form>
+@{
+    ViewData["Title"] = "Genres";
 }
+
+<h1>Genres</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+            </tr>
+        }
+    </tbody>
+</table>
