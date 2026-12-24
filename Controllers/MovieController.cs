@@ -12,11 +12,11 @@ namespace MovieRental.Controllers;
 [Authorize(Roles = "Admin")]
 public class MovieController(IMovieService s, IReviewRepository reviews) : Controller {
  [AllowAnonymous, Route("Movie"), Route("Movie/Index")]
- public async Task<IActionResult> Index(string? sortOrder, int page = 1, int pageSize = 5) {
+ public async Task<IActionResult> Index(string? sortOrder, int pageNumber = 1, int pageSize = 5) {
   ViewData["CurrentSort"] = sortOrder;
   ViewData["NameSortParm"] = string.IsNullOrEmpty(sortOrder) ? "name_desc" : "";
   ViewData["GenreSortParm"] = sortOrder == "genre" ? "genre_desc" : "genre";
-  var (items, current, total) = await s.GetPageAsync(sortOrder, page, pageSize);
+  var (items, current, total) = await s.GetPageAsync(sortOrder, pageNumber, pageSize);
   ViewData["Page"] = current; ViewData["PageSize"] = pageSize; ViewData["TotalPages"] = total;
   return View(items);
  }

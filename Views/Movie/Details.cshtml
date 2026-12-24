@@ -24,7 +24,7 @@
             <p><strong>Disponible:</strong> @(movie.IsAvailable ? "Oui" : "Non")</p>
 
             @* TP3 : bouton « Louer » seulement si le film est disponible *@
-            @if (movie.IsAvailable)
+            @if (movie.IsAvailable )
             {
                 <form method="post" action="/Rental/Louer/@Model.Movie.Id">@Html.AntiForgeryToken()<button class="btn btn-success">Louer</button></form>
             }
@@ -41,7 +41,7 @@
     }
 
     <div class="mt-3">
-        <a asp-action="Edit" asp-route-id="@movie.Id">Edit</a> |
+        @if (User.IsInRole("Admin")) { <a asp-action="Edit" asp-route-id="@movie.Id">Edit |</a> }
         <a asp-action="Index">Back to List</a>
     </div>
 

@@ -18,6 +18,9 @@ public class GenreController(IMovieService s) : Controller {
 [Authorize]
 public class RentalController(IRentalService s, UserManager<ApplicationUser> users) : Controller {
  async Task<int> Cid() => await s.EnsureCustomerAsync((await users.GetUserAsync(User))!);
+ [HttpGet("Rental/Louer/{movieId:int}")]
+public IActionResult RetourApresConnexion(int movieId)
+    => RedirectToAction("Details", "Movie", new { id = movieId });
  [HttpPost("Rental/Louer/{movieId:int}"), ValidateAntiForgeryToken]
  public async Task<IActionResult> Louer(int movieId) {
   var error = await s.RentAsync(users.GetUserId(User)!, movieId);
