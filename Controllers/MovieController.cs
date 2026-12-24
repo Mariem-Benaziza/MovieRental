@@ -71,7 +71,7 @@ public class MovieController(IMovieService s, IReviewRepository reviews) : Contr
 
     [Authorize(Roles = "Admin")]
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit([Bind("Id,Name,GenreId")] Movie m)
+    public async Task<IActionResult> Edit([Bind("Id,Name,GenreId,IsAvailable")] Movie m)
     {
         if (!ModelState.IsValid) return await Form("Edit", m);
         await s.SaveAsync(m);

@@ -24,7 +24,7 @@ public class MovieService(IMovieRepository movies, IGenericRepository<Genre> gen
  public Task<Movie?> GetAsync(int id) => Q.FirstOrDefaultAsync(m => m.Id == id);
  public async Task SaveAsync(Movie m) {
   if (m.Id == 0) { m.IsAvailable = true; await movies.AddAsync(m); }
-  else { var e = await movies.GetByIdAsync(m.Id) ?? throw new KeyNotFoundException(); e.Name = m.Name; e.GenreId = m.GenreId; }
+  else { var e = await movies.GetByIdAsync(m.Id) ?? throw new KeyNotFoundException(); e.Name = m.Name; e.GenreId = m.GenreId; e.IsAvailable = m.IsAvailable; }
   await movies.SaveChangesAsync();
  }
  public async Task DeleteAsync(int id) { var m = await movies.GetByIdAsync(id); if (m is { IsAvailable: true }) { movies.Remove(m); await movies.SaveChangesAsync(); } }
