@@ -1,24 +1,17 @@
-using MongoDB.Driver;
 using MovieRental.Data;
 using MovieRental.Models;
+using MongoDB.Driver;
 
-namespace MovieRental.Services
+namespace MovieRental.Repositories
 {
-    public interface IReviewService
-    {
-        Task<List<Review>> GetByMovieAsync(int movieId);
-        Task InsertAsync(Review review);
-        Task<double?> GetAverageRatingAsync(int movieId);
-    }
-
     /// <summary>
     /// TP3 - Avis clients stockés dans MongoDB (collection "reviews").
     /// </summary>
-    public class ReviewService : IReviewService
+    public class ReviewRepository : IReviewRepository
     {
         private readonly IMongoCollection<Review> _reviews;
 
-        public ReviewService(IMongoDatabase database, MongoDbSettings settings)
+        public ReviewRepository(IMongoDatabase database, MongoDbSettings settings)
         {
             _reviews = database.GetCollection<Review>(settings.ReviewsCollection);
         }
@@ -43,5 +36,15 @@ namespace MovieRental.Services
 
             return result?.Average;
         }
+    }
+}
+
+namespace MovieRental.Repositories
+{
+    public interface IReviewRepository
+    {
+        Task<List<MovieRental.Models.Review>> GetByMovieAsync(int movieId);
+        Task InsertAsync(MovieRental.Models.Review review);
+        Task<double?> GetAverageRatingAsync(int movieId);
     }
 }

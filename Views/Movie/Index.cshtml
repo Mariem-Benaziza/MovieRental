@@ -20,7 +20,7 @@
 
 <div class="movies-container">
     <h3>Liste des Films</h3>
-    <p><a asp-action="Create">Create New</a></p>
+    @if (User.IsInRole("Admin")) { <p><a asp-action="Create">Create New</a></p> }
 
     <table class="movies-table">
         <thead>
@@ -41,9 +41,8 @@
                     <td>@item.Genre?.Name</td>
                     <td><img class="movie-thumb" src="~/images/movies/@(item.Id).jpg" alt="" /></td>
                     <td>
-                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                        <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                        <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+@if (User.IsInRole("Admin")) { <a asp-action="Edit" asp-route-id="@item.Id">| Edit</a> <a asp-action="Delete" asp-route-id="@item.Id">| Delete</a> }
                     </td>
                 </tr>
             }
@@ -51,10 +50,10 @@
     </table>
 
     <div class="pagination-bar">
-        <a asp-action="Index" asp-route-sortOrder="@currentSort" asp-route-page="@(currentPage - 1)" asp-route-pageSize="@pageSize"
+        <a asp-action="Index" asp-route-sortOrder="@currentSort" asp-route-pageNumber="@(currentPage - 1)" asp-route-pageSize="@pageSize"
            class="btn btn-outline-secondary @(currentPage <= 1 ? "disabled" : "")">Précédent</a>
         <span>Page @currentPage / @totalPages</span>
-        <a asp-action="Index" asp-route-sortOrder="@currentSort" asp-route-page="@(currentPage + 1)" asp-route-pageSize="@pageSize"
+        <a asp-action="Index" asp-route-sortOrder="@currentSort" asp-route-pageNumber="@(currentPage + 1)" asp-route-pageSize="@pageSize"
            class="btn btn-outline-secondary @(currentPage >= totalPages ? "disabled" : "")">Suivant</a>
     </div>
 </div>
