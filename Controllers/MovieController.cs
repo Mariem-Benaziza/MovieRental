@@ -25,6 +25,34 @@ public class MovieController(IMovieService s, IReviewRepository reviews) : Contr
         return View(items);
     }
 
+    // TP1 Q1-Q4 : /Movie/released/2020/03 ; month optionnel ;
+    // year sur 4 chiffres, month entre 1 et 12
+    [AllowAnonymous, Route("Movie/released/{year:int:length(4)}/{month:int:range(1,12)?}")]
+    public IActionResult ByRelease(int year, int? month)
+        => Content(month is null ? $"Films sortis en {year}" : $"Films sortis en {month:00}/{year}");
+
+    // TP1 : données statiques
+    private static readonly List<Customer> Tp1Customers = new()
+    {
+        new Customer { Id = 1, Name = "Customer 1" },
+        new Customer { Id = 2, Name = "Customer 2" },
+        new Customer { Id = 3, Name = "Customer 3" }
+    };
+
+    // TP1 Q5 : un film et la liste de ses clients via un ViewModel
+    [AllowAnonymous, Route("Movie/MovieCustomers")]
+    public IActionResult MovieCustomers()
+        => View(new MovieCustomerViewModel
+        {
+            Movie = new Movie { Id = 1, Name = "Movie 1" },
+            Customers = Tp1Customers
+        });
+
+    // TP1 Q6 : client par son Id dans la liste statique
+    [AllowAnonymous, Route("Movie/CustomerDetails/{id:int}")]
+    public IActionResult CustomerDetails(int id)
+        => Content(Tp1Customers.FirstOrDefault(c => c.Id == id)?.Name ?? "Client introuvable");
+
     [AllowAnonymous]
     public async Task<IActionResult> Details(int id) =>
         await Build(id) is { } vm ? View(vm) : NotFound();
