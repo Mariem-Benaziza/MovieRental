@@ -1,78 +1,63 @@
 # MovieRental
 
-Application de location de films réalisée pendant les TP1 à TP4 du module *Frameworks de développement* (ASP.NET Core MVC).
+Application de location de films réalisée pendant les TP1 à TP3 du module *Frameworks de développement* (ASP.NET Core MVC).
 
+Cette branche (`tp1-tp3`) contient le travail des TP1 à TP3. Le TP4 (architecture en couches, Identity) est sur la branche `tp4`.
 
 ## Ce que fait l'application
 
-- Un visiteur consulte le catalogue de films et les avis.
-- Un client inscrit loue un film disponible et retrouve ses locations dans « Mes locations ».
-- L'administrateur gère les films, les genres et voit la liste des utilisateurs.
+- **TP1 :** routage conventionnel et par attributs (`/Movie/released/2020/03`), ViewModel film + clients.
+- **TP2 :** EF Core en Code First, CRUD des films et des genres, tri et pagination, un second DbContext pour la location.
+- **TP3 :** clients et types d'abonnement, seed des données, location d'un film sur deux bases, avis clients dans MongoDB.
 
 ## Technologies
 
-- .NET 10, ASP.NET Core MVC, Razor Pages (Identity)
-- Entity Framework Core 10 avec SQL Server (3 bases)
+- .NET 10, ASP.NET Core MVC
+- Entity Framework Core 10 avec SQL Server (2 bases)
 - MongoDB pour les avis
 
 | Base | Contenu | Contexte |
 |------|---------|----------|
 | `CinemaDb` | Films, genres | `CatalogDbContext` |
 | `CinemaRentalDb` | Clients, abonnements, locations | `RentalDbContext` |
-| `CinemaIdentityDb` | Comptes et rôles | `AppIdentityDbContext` |
-| MongoDB `CinemaReviewsDb` | Avis | `ReviewRepository` |
+| MongoDB `CinemaReviewsDb` | Avis | `ReviewService` |
 
 ## Lancer le projet
 
-Prérequis : SDK .NET 10, SQL Server en local (instance par défaut), MongoDB sur le port 27017, et l'outil `dotnet-ef`.
+Prérequis : SDK .NET 10, SQL Server, MongoDB sur le port 27017, et l'outil `dotnet-ef`.
 
 1. Créer les bases :
 
    ```bash
    dotnet ef database update --context CatalogDbContext
    dotnet ef database update --context RentalDbContext
-   dotnet ef database update --context AppIdentityDbContext
    ```
 
-2. Définir le mot de passe de l'administrateur. Il n'est jamais versionné :
-
-   ```bash
-   dotnet user-secrets set "Admin:Password" "VotreMotDePasse1"
-   ```
-
-   Le mot de passe doit faire au moins 8 caractères, avec un chiffre et une majuscule.
-
-3. Démarrer :
+2. Démarrer :
 
    ```bash
    dotnet run
    ```
 
-   L'application est sur http://localhost:5147. Au premier démarrage, les rôles `Admin` et `Customer` et le compte `admin@movierental.local` sont créés.
+   L'application est sur http://localhost:5147.
 
-Si votre SQL Server n'est pas l'instance locale par défaut, modifiez les chaînes de connexion dans `appsettings.json`.
+Les chaînes de connexion sont dans `appsettings.json` : adaptez le nom du serveur SQL si besoin.
 
 ## Organisation du code
 
 ```
-Controllers/    contrôleurs MVC (aucun ne touche directement aux DbContext, sauf CustomerController du TP3)
-Services/       logique métier et requêtes LINQ (MovieService, RentalService)
-Repositories/   accès aux données (GenericRepository<T>, MovieRepository, ReviewRepository)
+Controllers/    MovieController, GenreController, CustomerController (DbContext injecté)
+Services/       RentalService (location sur deux bases), ReviewService (MongoDB)
 Data/           les DbContext et le seed (genres.json)
 Models/         entités
 ViewModels/     objets envoyés aux vues
-Areas/Identity/ page d'inscription avec le champ Ville
-Migrations/     un dossier de migrations par contexte (Catalog, Rental, Identity)
+Migrations/     un dossier de migrations par contexte (Catalog, Rental)
 ```
-
-Règle suivie : **Controller → Service → Repository → DbContext**.
 
 ## Commandes EF utiles
 
-Avec trois contextes, l'option `--context` est obligatoire :
+Avec deux contextes, l'option `--context` est obligatoire :
 
 ```bash
 dotnet ef migrations add NomMigration --context CatalogDbContext --output-dir Migrations/Catalog
 ```
-
-N'utilisez pas `--no-build` juste après un `migrations add` : la nouvelle migration ne serait pas compilée et ne serait donc pas appliquée.

@@ -1,6 +1,3 @@
-using Microsoft.AspNetCore.Identity;
-using MovieRental.Models;
-using MovieRental.Repositories;
 using MovieRental.Data;
 using MovieRental.Services;
 using Microsoft.EntityFrameworkCore;
@@ -23,17 +20,9 @@ builder.Services.AddDbContext<RentalDbContext>(options =>
         // TP3 : affiche dans la console le SQL envoyé à la base de location
         .LogTo(Console.WriteLine, new[] { DbLoggerCategory.Database.Command.Name }, LogLevel.Information));
 
-// TP3 : services métier
-builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-builder.Services.AddScoped<IMovieRepository, MovieRepository>();
-builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
-builder.Services.AddScoped<IMovieService, MovieService>();
+// TP3 : services métier (location sur deux bases, avis MongoDB)
 builder.Services.AddScoped<IRentalService, RentalService>();
-builder.Services.AddScoped<ICustomerService, CustomerService>();
-builder.Services.AddDbContext<AppIdentityDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("IdentityConnection")));
-builder.Services.AddDefaultIdentity<ApplicationUser>(o => o.SignIn.RequireConfirmedAccount = false).AddRoles<IdentityRole>().AddEntityFrameworkStores<AppIdentityDbContext>();
-builder.Services.Configure<IdentityOptions>(o => { o.Password.RequiredLength = 8; o.Password.RequireDigit = true; o.Password.RequireUppercase = true; });
-builder.Services.AddRazorPages();
+builder.Services.AddScoped<IReviewService, ReviewService>();
 
 // TP2 - Partie avancée : connexion MongoDB (avis clients)
 // Pas de DbContext ni de migrations : un client (singleton, thread-safe) + une base.
@@ -61,9 +50,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
-app.UseAuthentication();
 app.UseAuthorization();
-app.MapRazorPages();
 
 app.MapStaticAssets();
 
@@ -90,14 +77,4 @@ app.MapControllerRoute(
 // Q4 : active explicitement le routage par attributs ([Route], [HttpGet]...)
 app.MapControllers();
 
-using (var scope = app.Services.CreateScope()) {
- var roles = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
- var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
- foreach (var r in new[] { "Admin", "Customer" }) if (!await roles.RoleExistsAsync(r)) await roles.CreateAsync(new IdentityRole(r));
- var email = app.Configuration["Admin:Email"]; var pwd = app.Configuration["Admin:Password"];
- if (email != null && pwd != null && await users.FindByEmailAsync(email) == null) {
-  var admin = new ApplicationUser { UserName = email, Email = email, City = "Tunis" };
-  if ((await users.CreateAsync(admin, pwd)).Succeeded) await users.AddToRoleAsync(admin, "Admin");
- }
-}
 app.Run();
